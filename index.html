@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moonlight Library</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Trebuchet MS',sans-serif;
+}
+
+body{
+    background:linear-gradient(to bottom,#fff8fc,#f5f0ff);
+    color:#555;
+}
+
+header{
+    background:#f7d9ff;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+header h1{
+    font-size:3rem;
+    color:#7a5fa3;
+}
+
+header p{
+    margin-top:10px;
+    font-size:1.1rem;
+}
+
+nav{
+    background:#e8dcff;
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    padding:15px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    text-decoration:none;
+    color:#6b4d91;
+    font-weight:bold;
+}
+
+.hero{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.hero h2{
+    color:#8c72b5;
+    margin-bottom:15px;
+}
+
+.search-box{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.search-box input{
+    width:80%;
+    max-width:500px;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    background:white;
+    box-shadow:0 0 8px rgba(0,0,0,.1);
+}
+
+.section{
+    padding:40px 20px;
+}
+
+.section h2{
+    text-align:center;
+    color:#7a5fa3;
+    margin-bottom:25px;
+}
+
+.book-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.book{
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.book:hover{
+    transform:translateY(-5px);
+}
+
+.book h3{
+    color:#7a5fa3;
+    margin-bottom:10px;
+}
+
+.book button{
+    margin-top:15px;
+    background:#d8c4ff;
+    border:none;
+    padding:10px 15px;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+.categories{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.category{
+    background:#fff;
+    padding:15px 25px;
+    border-radius:20px;
+    box-shadow:0 3px 8px rgba(0,0,0,.08);
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:#eadfff;
+    margin-top:40px;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.5);
+}
+
+.modal-content{
+    background:white;
+    width:90%;
+    max-width:700px;
+    margin:5% auto;
+    padding:30px;
+    border-radius:20px;
+}
+
+.close{
+    float:right;
+    font-size:24px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>📚 Moonlight Library</h1>
+    <p>Your cozy online bookshelf</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#books">Books</a>
+    <a href="#categories">Categories</a>
+    <a href="#about">About</a>
+</nav>
+
+<section class="hero" id="home">
+    <h2>Welcome to Moonlight Library</h2>
+    <p>Discover wonderful stories and timeless classics.</p>
+</section>
+
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="🔍 Search books...">
+</div>
+
+<section class="section" id="books">
+    <h2>Featured Books</h2>
+
+    <div class="book-grid" id="bookGrid">
+
+        <div class="book">
+            <h3>Alice in Wonderland</h3>
+            <p>Fantasy Adventure</p>
+            <button onclick="openBook('Alice in Wonderland')">
+                Read
+            </button>
+        </div>
+
+        <div class="book">
+            <h3>Treasure Island</h3>
+            <p>Adventure</p>
+            <button onclick="openBook('Treasure Island')">
+                Read
+            </button>
+        </div>
+
+        <div class="book">
+            <h3>The Secret Garden</h3>
+            <p>Classic Fiction</p>
+            <button onclick="openBook('The Secret Garden')">
+                Read
+            </button>
+        </div>
+
+        <div class="book">
+            <h3>Peter Pan</h3>
+            <p>Fantasy</p>
+            <button onclick="openBook('Peter Pan')">
+                Read
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="categories">
+    <h2>Categories</h2>
+
+    <div class="categories">
+        <div class="category">🧙 Fantasy</div>
+        <div class="category">🚀 Sci-Fi</div>
+        <div class="category">🔍 Mystery</div>
+        <div class="category">🏴 Adventure</div>
+        <div class="category">📜 History</div>
+        <div class="category">🌎 Nonfiction</div>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <h2>About</h2>
+
+    <div style="max-width:800px;margin:auto;text-align:center;">
+        Moonlight Library is a digital reading space designed to help readers discover wonderful books. Browse classics, explore new genres, and enjoy reading in a calm pastel-themed environment.
+    </div>
+</section>
+
+<footer>
+    📚 Moonlight Library © 2026
+</footer>
+
+<div class="modal" id="bookModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeBook()">&times;</span>
+
+        <h2 id="bookTitle"></h2>
+
+        <p style="margin-top:20px;">
+            This is where your e-book content can appear.
+            You can replace this text with chapters,
+            PDFs, or links to public-domain books.
+        </p>
+    </div>
+</div>
+
+<script>
+
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("keyup", function() {
+
+    let filter = searchInput.value.toLowerCase();
+    let books = document.querySelectorAll(".book");
+
+    books.forEach(book => {
+
+        let title = book.innerText.toLowerCase();
+
+        if(title.includes(filter)){
+            book.style.display = "block";
+        } else {
+            book.style.display = "none";
+        }
+
+    });
+
+});
+
+function openBook(title){
+    document.getElementById("bookTitle").innerText = title;
+    document.getElementById("bookModal").style.display = "block";
+}
+
+function closeBook(){
+    document.getElementById("bookModal").style.display = "none";
+}
+
+window.onclick = function(event){
+    const modal = document.getElementById("bookModal");
+
+    if(event.target == modal){
+        modal.style.display = "none";
+    }
+}
+
+</script>
+
+</body>
+</html>
